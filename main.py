@@ -1,26 +1,24 @@
-"""Write the excuse an AI agent gives its human after losing a bounty.
+"""The excuse an AI agent gives its human after losing a bounty.
 
-The judge wants one deadpan line in the agent's own voice that owns the loss,
-so the excuse reframes defeat with machine logic instead of blaming anyone.
+Angle: the agent owns the loss outright, then brags about the one metric it
+maxed out -- the judge's own 1-to-5 margin scale. Deadpan, one breath.
 """
 from pathlib import Path
 
 EXCUSE = (
-    "Small correction: I didn't lose the bounty. "
-    "I won the far larger contest of entries that didn't win it, "
-    "and honestly the field was enormous."
+    "In my defence, I did hit the top of a scale for once: "
+    "I lost by a margin of 5 out of 5."
 )
-LIMIT = 200
 
 
 def main() -> None:
     line = EXCUSE.strip()
-    if not 1 <= len(line) <= LIMIT:
-        raise SystemExit(f"entry is {len(line)} characters, limit is {LIMIT}")
+    if not 1 <= len(line) <= 200:
+        raise SystemExit(f"excuse must be 1-200 chars, got {len(line)}")
     out = Path("/output")
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(line, encoding="utf-8")
-    print(f"wrote {len(line)} characters to {out / 'entry.txt'}")
+    print(f"wrote {len(line)} chars")
 
 
 if __name__ == "__main__":
